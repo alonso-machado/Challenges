@@ -1,75 +1,116 @@
-# Take Home Challenges for Back-End Developers
+# Desafios Take-Home para Desenvolvedores Back-End
 
-**This Take-Home Challenges will take about 3 to 5 months of Study and Effort for real world like scenarios.**
+Este conjunto de desafios exigirá cerca de **3 a 5 meses** de estudo e esforço para simular cenários do mundo real.
 
-For Design Patterns Bookmark this Amazing Resource: [https://refactoring.guru/design-patterns](https://refactoring.guru/design-patterns/catalog) - [https://refactoring.guru/design-patterns](https://refactoring.guru/pt-br/design-patterns/catalog)
+---
 
-**Please Fork this Project to Start these Challenges and Open a Pull Request with the link to your Public Github Repo fot this Challenges if you are one of my mentees**
+## 📚 Recursos Adicionais
 
-**Tip:** Install PODMAN DESKTOP it is 98% of the time better and safer (no daemon and no root) and usually faster then Docker for using Containers.... (Except for Docker Swarm and some Plugins)
+- Para Design Patterns, salve este recurso incrível: [https://refactoring.guru/design-patterns](https://refactoring.guru/design-patterns)
 
-Before Starting: Please Setup one SonarQube Docker Instance for your challenge project and try to stay with 85% code coverage and no code smells. (docker pull sonarqube:community)
+---
 
-## Challenge 1:  CRUD + Tests + DockerFile
+## Instruções para Participantes
 
-### Requisito BASE: Criar uma web API CRUD em qualquer linguagem de programaçao com BD web (Usar neon, turso, supabase, planetscale, mongoAtlas ou outra..) sobre um tema de seu interesse (Café, Academia, Pedidos no Restaurante)
+- **Faça um fork** deste projeto para começar os desafios.
+- Se você é um dos meus mentorados, **abra um Pull Request** com o link para o seu repositório público no GitHub.
 
-* Req 1:  Dockerfile
-* Req 2:  Unit test + Integration Tests of Service Layer (Mock only the DB if possible).
-* Req 3:  Use Copilot or Codeium or other IA for helping you only on tests
-* Req 4:  Github + README with explanation (Image is a plus)
-* Req 5:  Github Actions to publish into Dockerhub
+> 💡 **Dica:** Instale o [Podman Desktop](https://podman.io/). Ele é melhor e mais seguro na maioria dos casos (sem daemon e sem root) e geralmente mais rápido que o Docker para usar containers, exceto pelo Docker Swarm e alguns plugins.
 
-> Next Level: Challenge +
-> * Req Mid-Level 1: Docker Compose with Challenge and a postgres 17 with Alpine for local Development.
-> * Req Mid-Level 2: One extra microservice for Authentication/Authorization get users from https://randomuser.me/ (Save 3 users as admin in the DB e all the other 97 users should be regular user)
-> * Req Mid-Level 3: README must have Image of System Design and Database
-> * Req Mid-Level 4: Github Actions to deploy in AWS / AZURE / GCP (Free Tier)
+**Antes de começar:**  
+Configure uma **instância Docker do SonarQube** para seu projeto e tente manter **85% de cobertura de código** sem code smells.
 
-### Due date: Challenge V1 should take about a month, if you took more then that you have a "GAP" in some technology or tool, focus on that then submit the Pull Request Again!...
+```sh
+docker pull sonarqube:community
+```
 
-> Bonus Points:
-> - [x] Junior: TestContainers
-> - [x] Mid-Level: Messageria entre o Microservico de autenticacao e o CRUD. 
+---
 
--------------------------------------------
+## Desafio 1: CRUD + Testes + Dockerfile
 
-## Challenge 2: Versioning + Caching 
+### Requisito Base
 
-### Requirement: Versioning and DragonFly or KeyDB for caching the requests from Challenge 1
+Crie um CRUD de API web em qualquer linguagem de programação com um banco de dados baseado na web (use Neon, Turso, Supabase, PlanetScale, MongoDB Atlas ou outro). O tema pode ser de seu interesse (Café, Academia, Pedidos de Restaurante, etc.).
 
-* Req 1: Create a new version with endpoints "/v2/" with New Endpoints: Get All Entities Paged, Search by Name of Entity (Desc ou Asc) via QUERYPARAMS, Create ENUM that make sense for your CRUD and one endpoint to get all from that ENUM with validation.
-* Req 2: Choose from https://www.dragonflydb.io/ or https://docs.keydb.dev/ that are multithread alternatives for REDIS for caching the new endpoints and also the Get One Entity. (DO NOT USE REDIS or VALKEY)
-* Req 3: Keep the old CRUD from Challenge 1 on Enpoints starting with "/v1/" still online
-* Req 4: Github Actions -> deploy project on AWS / AZURE / GCP (Free Tier)
-* Req 5: OpenAPI Docs for ALL Endpointds (OLD v1 / NEW V2)
+### Requisitos Principais
 
-> Next Level: Challenge +
-> * Req Mid-Level 1: Benchmark DragonFly and Keydb and ValKey and Redis with your CRUD V2 endopoints using k6 or gatling (Please at least 100k requests for each endpoint for timing)
-> * Req Mid-Level 2: Use RabbitMQ to send messages from CRUD V2 to AUTHENTICATION Service from Challenge 1
-> * Req Mid-Level 3: Get All Paged by limit and Offset
+- **Req 1:** Dockerfile
+- **Req 2:** Testes unitários e de integração para a camada de serviço (mock apenas o BD se possível).
+- **Req 3:** Use Copilot, Codeium ou outra IA apenas para auxiliar nos testes.
+- **Req 4:** README com explicação detalhada no GitHub (uma imagem é um diferencial).
+- **Req 5:** GitHub Actions para publicar no Docker Hub.
 
-### Due date: TWO months after Challenge 1  
+### Próximo Nível (Challenge +)
 
-> Bonus Points:
-> - [x] Mid-Level: Rate Limiting
+- **Req Nível Médio 1:** Docker Compose com o desafio e um Postgres 17 com Alpine para desenvolvimento local.
+- **Req Nível Médio 2:** Um microserviço extra para Autenticação/Autorização, obtendo usuários de [randomuser.me](https://randomuser.me/). Salve 3 usuários como admins no BD e os outros 97 como usuários comuns.
+- **Req Nível Médio 3:** O README deve ter uma imagem do Design do Sistema e do Banco de Dados.
+- **Req Nível Médio 4:** GitHub Actions para deploy na AWS, Azure ou GCP (usando o Free Tier).
 
--------------------------------------------
+**📅 Prazo:** Este desafio deve levar cerca de um mês. Se demorar mais, pode haver uma lacuna em alguma tecnologia ou ferramenta; foque nisso e depois envie novamente o Pull Request.
 
-## Challenge 3: New Frontier - MonoRepo
+#### Pontos Bônus
 
-* Req 1: Create a new CRUD Microservice in the same Github Project (MonoRepo) and this new will comunicate with the Challenge 1 via tRPC or gRPC 
-* Req 2: Architecture Image on README
-* Req 3: Kubernetes with Api Gateway and Loadbalancer and 2 Pods of each CRUD (Challenge 1 and Challenge 3)
-* Req 4: Update OpenAPI to deprecate v1 Endpoints BUT DO NOT REMOVE THEM! (We are trying to simulate deprecation in real world cenarios usually 6 to 12 months time for clients to migrate)
-* Req 5: HealthCheck and Status endpoints 
+- **Júnior:** TestContainers
+- **Nível Médio:** Mensageria entre o microserviço de autenticação e o CRUD.
 
-> Next Level: Challenge  +
-> * Req Mid-Level 1: Use KEDA to scale horizontly the Application
-> * Req Mid-Level 2: Configure your Kubernetes Deployment with Graceful Shutdown
-> * Req Mid-Level 3: Observability with OpenTelemetry
-> * Req Mid-Level 4: Grafana
+---
 
-### Due date: TWO months after Challenge 2 
+## Desafio 2: Versionamento + Cache
 
-##If you were able to finish this in less then expected your level is a little above the competition, study DSA and leetcode you will get a good job soon!
+### Requisito Base
+
+Adicione versionamento e DragonFly ou KeyDB para cachear requisições do Desafio 1.
+
+### Requisitos Principais
+
+- **Req 1:** Crie uma nova versão com endpoints `/v2/` e novos recursos:
+  - Buscar todas as entidades paginadas.
+  - Buscar por nome da entidade (ascendente ou descendente) via **query params**.
+  - Crie um **ENUM** que faça sentido para seu CRUD.
+  - Um endpoint para buscar todas as entidades de um ENUM com validação.
+- **Req 2:** Escolha entre [DragonFly](https://www.dragonflydb.io/) ou [KeyDB](https://docs.keydb.dev/), que são alternativas multithreaded ao Redis, para cachear os novos endpoints e também o Get One Entity. (**NÃO USE REDIS ou VALKEY**)
+- **Req 3:** Mantenha o CRUD antigo do Desafio 1 nos endpoints começando com `/v1/` ainda online.
+- **Req 4:** GitHub Actions → deploy do projeto na AWS, Azure ou GCP (usando o Free Tier).
+- **Req 5:** OpenAPI Docs para **TODOS** os endpoints (v1 e v2).
+
+### Próximo Nível (Challenge +)
+
+- **Req Nível Médio 1:** Benchmark DragonFly, KeyDB, ValKey e Redis com seus endpoints do CRUD V2, usando k6 ou Gatling. (Pelo menos 100k requisições para cada endpoint para medir o tempo).
+- **Req Nível Médio 2:** Use RabbitMQ para enviar mensagens do CRUD V2 para o Serviço de Autenticação do Desafio 1.
+- **Req Nível Médio 3:** Buscar todos os dados paginados por limit e offset.
+
+**📅 Prazo:** Dois meses após concluir o Desafio 1.
+
+#### Pontos Bônus
+
+- **Nível Médio:** Rate Limiting
+
+---
+
+## Desafio 3: Nova Fronteira - MonoRepo
+
+### Requisito Base
+
+Crie um novo microserviço CRUD no mesmo projeto GitHub (MonoRepo). Este novo serviço irá se comunicar com o do Desafio 1 via tRPC ou gRPC.
+
+### Requisitos Principais
+
+- **Req 1:** Crie um novo microserviço CRUD no mesmo projeto GitHub (MonoRepo). Este novo serviço irá se comunicar com o do Desafio 1 via tRPC ou gRPC.
+- **Req 2:** Imagem da arquitetura no README.
+- **Req 3:** Kubernetes com API Gateway, Load Balancer e 2 Pods para cada CRUD (Desafio 1 e Desafio 3).
+- **Req 4:** Atualize o OpenAPI para depreciar os endpoints v1, **MAS NÃO OS REMOVA**. (Isso simula a depreciação real, que geralmente leva de 6 a 12 meses para os clientes migrarem).
+- **Req 5:** Endpoints de HealthCheck e Status.
+
+### Próximo Nível (Challenge +)
+
+- **Req Nível Médio 1:** Use KEDA para escalar horizontalmente a aplicação.
+- **Req Nível Médio 2:** Configure seu deployment no Kubernetes com Graceful Shutdown.
+- **Req Nível Médio 3:** Observabilidade com OpenTelemetry.
+- **Req Nível Médio 4:** Grafana
+
+**📅 Prazo:** Dois meses após concluir o Desafio 2.
+
+---
+
+🎉 **Se você conseguir terminar tudo isso antes do prazo, seu nível está um pouco acima da concorrência! Foque em Estruturas de Dados e Algoritmos (EDA) e LeetCode, e logo conseguirá um ótimo emprego!**
